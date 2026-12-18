@@ -13,4 +13,5 @@ defaultname(file) = uppercasefirst(replace(splitext(basename(file))[1], '_' => '
     testfile("rqa_rna_analytic.jl")
     testfile("skeletontest.jl")
     testfile("windowtest.jl")
+    testfile("plot_analytic.jl")
 end
