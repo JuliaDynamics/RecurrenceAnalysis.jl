@@ -116,6 +116,13 @@ end
     end
 end
 
+@testset "High local recurrence rate for self recurrence" begin
+    for parallel in (false, true)
+        rmat = RecurrenceMatrix(X, LocalRecurrenceRate(0.99); parallel)
+        @test count(rmat) == length(X)^2
+    end
+end
+
 @testset "max/mean custom for SSSET cases" begin
     using Statistics
     X = StateSpaceSet(rand(2000, 1))

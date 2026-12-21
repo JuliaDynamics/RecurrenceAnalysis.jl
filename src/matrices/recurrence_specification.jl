@@ -106,7 +106,8 @@ function recurrence_threshold(rt::LocalRecurrenceRate, x, y, metric)
     thresholds = zeros(length(y))
     d = distancematrix(x, y, metric)
     if x === y
-        rate += 1/length(x) # because of recurrences guaranteed in the diagonal
+        # Compensate for the diagonal without exceeding the largest quantile.
+        rate = min(rate + 1/length(x), 1)
     end
     for i in axes(d, 2)
         thresholds[i] = quantile(view(d, :, i), rate)
